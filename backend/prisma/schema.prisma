@@ -17,17 +17,16 @@ model User {
 }
 
 model MenuItem {
-  id          Int      @id @default(autoincrement())
-  name        String
-  description String?
-  price       Float
-  category    String
-  image       String?
-  available   Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  orderItems  OrderItem[]
+  id            Int         @id @default(autoincrement())
+  name          String
+  description   String?
+  price         Float
+  category      String
+  imageUrl      String?
+  isRecommended Boolean     @default(false)
+  createdAt     DateTime    @default(now())
+  OrderItems    OrderItem[]
 }
-
 model Order {
   id         Int         @id @default(autoincrement())
   userId     Int
